@@ -1541,13 +1541,54 @@ export default function App() {
                 width={1024}
                 height={576}
                 onClick={handleCanvasClick}
-                className="w-full aspect-[16/9] bg-slate-950 cursor-crosshair rounded-2xl border border-amber-500/30 shadow-2xl"
+                className="w-full aspect-[16/9] bg-slate-950 cursor-crosshair rounded-2xl border border-amber-500/30 shadow-2xl touch-none select-none"
+                style={{ WebkitUserSelect: "none" }}
               />
 
               {/* Guide prompt */}
-              <div className="absolute bottom-4 left-4 bg-slate-900/90 border border-slate-800 px-3.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 pointer-events-none">
+              <div className="absolute top-4 left-4 bg-slate-900/90 border border-slate-800 px-3.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 pointer-events-none hidden md:block">
                 Use WASD/Arrow Keys to Move. Click chests to unlock.
               </div>
+
+              {/* VIRTUAL D-PAD FOR MOBILE */}
+              {('ontouchstart' in window || navigator.maxTouchPoints > 0) && (
+                <div className="absolute bottom-4 left-4 z-50 flex flex-col items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
+                  <button 
+                    className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                    onPointerDown={(e) => { e.preventDefault(); keysPressed.current["w"] = true; }}
+                    onPointerUp={(e) => { e.preventDefault(); keysPressed.current["w"] = false; }}
+                    onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["w"] = false; }}
+                  >
+                    ▲
+                  </button>
+                  <div className="flex gap-1.5">
+                    <button 
+                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      onPointerDown={(e) => { e.preventDefault(); keysPressed.current["a"] = true; }}
+                      onPointerUp={(e) => { e.preventDefault(); keysPressed.current["a"] = false; }}
+                      onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["a"] = false; }}
+                    >
+                      ◀
+                    </button>
+                    <button 
+                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      onPointerDown={(e) => { e.preventDefault(); keysPressed.current["s"] = true; }}
+                      onPointerUp={(e) => { e.preventDefault(); keysPressed.current["s"] = false; }}
+                      onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["s"] = false; }}
+                    >
+                      ▼
+                    </button>
+                    <button 
+                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      onPointerDown={(e) => { e.preventDefault(); keysPressed.current["d"] = true; }}
+                      onPointerUp={(e) => { e.preventDefault(); keysPressed.current["d"] = false; }}
+                      onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["d"] = false; }}
+                    >
+                      ▶
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* TRAP TOAST — visible red flash */}
               {trapToast && (
