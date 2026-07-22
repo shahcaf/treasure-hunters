@@ -1,7 +1,9 @@
 {
   "name": "treasure-hunters",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "Treasure Hunters Multiplayer Game",
+  "author": "Treasure Hunters Team",
   "type": "module",
   "main": "electron/main.js",
   "scripts": {
