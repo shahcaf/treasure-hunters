@@ -224,7 +224,7 @@ export default function App() {
 
   // Fetch leaderboard and challenges from API
   useEffect(() => {
-    fetch("/api/leaderboard")
+    fetch("./api/leaderboard")
       .then(res => res.json())
       .then(data => setLeaderboard(data))
       .catch(() => {
@@ -235,7 +235,7 @@ export default function App() {
         ]);
       });
 
-    fetch("/api/challenges")
+    fetch("./api/challenges")
       .then(res => res.json())
       .then(data => setChallenges(data))
       .catch(() => {
@@ -258,10 +258,20 @@ export default function App() {
 
   // Join server matchmaking
   const handleJoinGame = (selectedLobbyId?: string) => {
-    const wsUrl = window.location.protocol === "https:" 
-      ? `wss://${window.location.host}` 
-      : `ws://localhost:3055`;
-
+    if (!username.trim()) return;
+    setScreen("lobby");
+    
+    // Discord loads the app via a proxy path (e.g. /.proxy/discord/...)
+    // WebSockets need to route to that exact same path to stay within the proxy tunnel!
+    const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+    let basePath = window.location.pathname;
+    if (!basePath.endsWith('/')) basePath += '/';
+    
+    // For local dev we just want the root websocket.
+    const wsUrl = basePath.includes('.proxy') 
+      ? `${wsProtocol}//${window.location.host}${basePath}`
+      : `${wsProtocol}//${window.location.host}/`;
+      
     const ws = new WebSocket(wsUrl);
     setSocket(ws);
 
