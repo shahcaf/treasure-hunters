@@ -1541,8 +1541,8 @@ export default function App() {
                 width={1024}
                 height={576}
                 onClick={handleCanvasClick}
-                className="w-full aspect-[16/9] bg-slate-950 cursor-crosshair rounded-2xl border border-amber-500/30 shadow-2xl touch-none select-none"
-                style={{ WebkitUserSelect: "none" }}
+                className="w-full h-full object-contain bg-slate-950 cursor-crosshair rounded-2xl border border-amber-500/30 shadow-2xl touch-none select-none"
+                style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
               />
 
               {/* Guide prompt */}
@@ -1552,37 +1552,45 @@ export default function App() {
 
               {/* VIRTUAL D-PAD FOR MOBILE */}
               {('ontouchstart' in window || navigator.maxTouchPoints > 0) && (
-                <div className="absolute bottom-4 left-4 z-50 flex flex-col items-center gap-1.5 opacity-60 hover:opacity-100 transition-opacity">
+                <div 
+                  className="absolute bottom-4 left-4 z-50 flex flex-col items-center gap-1 opacity-50 hover:opacity-100 transition-opacity select-none touch-none"
+                  onContextMenu={(e) => e.preventDefault()}
+                  style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
+                >
                   <button 
-                    className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                    className="w-10 h-10 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-lg shadow-lg select-none"
                     onPointerDown={(e) => { e.preventDefault(); keysPressed.current["w"] = true; }}
                     onPointerUp={(e) => { e.preventDefault(); keysPressed.current["w"] = false; }}
                     onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["w"] = false; }}
+                    style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
                   >
                     ▲
                   </button>
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-1">
                     <button 
-                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      className="w-10 h-10 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-lg shadow-lg select-none"
                       onPointerDown={(e) => { e.preventDefault(); keysPressed.current["a"] = true; }}
                       onPointerUp={(e) => { e.preventDefault(); keysPressed.current["a"] = false; }}
                       onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["a"] = false; }}
+                      style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
                     >
                       ◀
                     </button>
                     <button 
-                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      className="w-10 h-10 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-lg shadow-lg select-none"
                       onPointerDown={(e) => { e.preventDefault(); keysPressed.current["s"] = true; }}
                       onPointerUp={(e) => { e.preventDefault(); keysPressed.current["s"] = false; }}
                       onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["s"] = false; }}
+                      style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
                     >
                       ▼
                     </button>
                     <button 
-                      className="w-12 h-12 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-xl font-bold shadow-lg"
+                      className="w-10 h-10 bg-slate-900/80 rounded-full border border-amber-500/50 flex items-center justify-center text-amber-400 active:bg-amber-500/40 text-lg shadow-lg select-none"
                       onPointerDown={(e) => { e.preventDefault(); keysPressed.current["d"] = true; }}
                       onPointerUp={(e) => { e.preventDefault(); keysPressed.current["d"] = false; }}
                       onPointerLeave={(e) => { e.preventDefault(); keysPressed.current["d"] = false; }}
+                      style={{ WebkitUserSelect: "none", WebkitTouchCallout: "none" }}
                     >
                       ▶
                     </button>
