@@ -261,16 +261,23 @@ export default function App() {
     if (!username.trim()) return;
     setScreen("lobby");
     
-    // Discord loads the app via a proxy path (e.g. /.proxy/discord/...)
-    // WebSockets need to route to that exact same path to stay within the proxy tunnel!
-    const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    let basePath = window.location.pathname;
-    if (!basePath.endsWith('/')) basePath += '/';
-    
-    // For local dev we just want the root websocket.
-    const wsUrl = basePath.includes('.proxy') 
-      ? `${wsProtocol}//${window.location.host}${basePath}`
-      : `${wsProtocol}//${window.location.host}/`;
+    // Handle Desktop (Electron) & Local Dev Connections
+    let wsUrl = "";
+    if (window.location.protocol === "file:") {
+      // Production Electron build: Connect to your live Render server!
+      wsUrl = "wss://treasure-hunters-1.onrender.com/"; // <-- UPDATE THIS URL
+    } else if (window.location.port === "5173") {
+      // Local dev with Vite/Electron: Connect to local backend
+      wsUrl = "ws://localhost:3055/";
+    } else {
+      // Web & Discord Proxy Connection
+      const wsProtocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+      let basePath = window.location.pathname;
+      if (!basePath.endsWith('/')) basePath += '/';
+      wsUrl = basePath.includes('.proxy') 
+        ? `${wsProtocol}//${window.location.host}${basePath}`
+        : `${wsProtocol}//${window.location.host}/`;
+    }
       
     const ws = new WebSocket(wsUrl);
     setSocket(ws);

@@ -3,13 +3,22 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "main": "electron/main.js",
   "scripts": {
     "dev": "vite",
     "server": "tsx server.ts",
     "start": "NODE_ENV=production tsx server.ts",
     "build": "tsc -b && vite build",
+    "electron:start": "NODE_ENV=development concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "electron:build": "npm run build && electron-builder --win",
     "lint": "oxlint",
     "preview": "vite preview"
+  },
+  "build": {
+    "appId": "com.treasurehunters.app",
+    "directories": {
+      "output": "release"
+    }
   },
   "dependencies": {
     "@discord/embedded-app-sdk": "^2.5.0",
@@ -27,11 +36,15 @@
     "@types/ws": "^8.18.1",
     "@vitejs/plugin-react": "^6.0.3",
     "autoprefixer": "^10.5.4",
+    "concurrently": "^10.0.3",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
     "oxlint": "^1.71.0",
     "postcss": "^8.5.21",
     "tailwindcss": "^3.4.19",
     "tsx": "^4.23.1",
     "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "vite": "^8.1.1",
+    "wait-on": "^9.1.0"
   }
 }
