@@ -323,13 +323,13 @@ setInterval(() => {
       lobby.spikes.forEach((spike) => {
         if (!spike.isExtended || player.isStunned) return;
         const dist = Math.hypot(player.x - spike.x, player.y - spike.y);
-        if (dist < 1.4) {
+        if (dist < 0.65) {
           if (player.hasShield) {
             player.hasShield = false;
             sendTo(player, { type: "SHIELD_BROKEN" });
           } else {
             player.isStunned = true;
-            player.stunTimer = 2.0;
+            player.stunTimer = 1.0;
             // Drop relic on spike hit
             if (lobby.relic?.holderId === player.id) {
               lobby.relic.holderId = null;
