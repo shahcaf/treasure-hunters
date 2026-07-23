@@ -127,6 +127,21 @@ export default function App() {
       setProgression(prev => ({ ...prev, unlockedAchievements: [...prev.unlockedAchievements, `CODE_${code}`] }));
       setTrapToast({ msg: `💰 Loot secured! +500 Gold`, id: Date.now() });
       if (soundEnabled) gameAudio.playCoin();
+    } else if (code === "MEGAPIRATE") {
+      setGold(g => g + 10000);
+      setProgression(prev => ({ ...prev, unlockedAchievements: [...prev.unlockedAchievements, `CODE_${code}`] }));
+      setTrapToast({ msg: `🏴‍☠️ MEGA PIRATE! +10000 Gold`, id: Date.now() });
+      if (soundEnabled) gameAudio.playCoin();
+    } else if (code === "SECRETISLAND") {
+      setGold(g => g + 2000);
+      setProgression(prev => ({ ...prev, unlockedAchievements: [...prev.unlockedAchievements, `CODE_${code}`] }));
+      setTrapToast({ msg: `🏝️ Secret discovered! +2000 Gold`, id: Date.now() });
+      if (soundEnabled) gameAudio.playCoin();
+    } else if (code === "AHOYMATEY") {
+      setGold(g => g + 750);
+      setProgression(prev => ({ ...prev, unlockedAchievements: [...prev.unlockedAchievements, `CODE_${code}`] }));
+      setTrapToast({ msg: `⚓ Ahoy! +750 Gold`, id: Date.now() });
+      if (soundEnabled) gameAudio.playCoin();
     } else {
       setTrapToast({ msg: `❌ Invalid code`, id: Date.now() });
     }
